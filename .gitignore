@@ -18,3 +18,5 @@ __pycache__/
 *.pth
 *.pt
 node_modules/
+.ltx/
+/product-video-studio/engine/
