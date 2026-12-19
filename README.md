@@ -8,6 +8,7 @@
 |---|---|
 | [product-video-studio](product-video-studio/SKILL.md) | 商品识别、创意分镜、本地图生视频、质检与后期 |
 | [anti-ai-style](anti-ai-style/SKILL.md) | 日常表达、LaTeX 文档、多样化 PPT、简洁代码与自然视频 |
+| [pptx](pptx/SKILL.md) | 可编辑 PPT 制作、逐字标题设计、叙事拆解、真实照片背景与全页质检 |
 
 ## Windows 安装
 
