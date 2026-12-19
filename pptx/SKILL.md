@@ -8,7 +8,7 @@ license: Complete terms in LICENSE.txt
 
 ## Personal design preferences
 
-For creating, redesigning or polishing Chinese or other-language presentations, read [personal design rules](references/personal-design.md) before composing slides. Apply per-character review and deliberate editable title typography, controlled overlap/staggering, a cohesive palette, appropriate real-photo blur backgrounds, logical narrative decomposition and context-sensitive agenda, closing, page numbering and layout decisions. Follow the user's actual prescribed template and output. Complete all-page visual quality checks before delivery. For local installation and renderer selection, see [installation](references/install.md).
+For creating, redesigning or polishing Chinese or other-language presentations, read [personal design rules](references/personal-design.md) before composing slides. Apply per-character review and deliberate editable title typography, controlled overlap/staggering, a cohesive palette, appropriate real-photo blur backgrounds, logical narrative decomposition, evidence-led competitive presentation copy and natural per-slide speaker notes for pitches and defenses, and context-sensitive agenda, closing, page numbering and layout decisions. Follow the user's actual prescribed template and output. Complete all-page visual quality checks before delivery. For local installation and renderer selection, see [installation](references/install.md).
 
 A `.pptx` is a ZIP archive of XML files. Choose your approach by task:
 
