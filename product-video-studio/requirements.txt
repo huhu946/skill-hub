@@ -1,0 +1,7 @@
+diffusers==0.35.2
+transformers==4.56.2
+accelerate==1.16.0
+numpy==2.2.6
+Pillow==13.0.0
+imageio-ffmpeg==0.8.2
+safetensors==0.8.0

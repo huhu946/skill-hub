@@ -1,0 +1,4 @@
+interface:
+  display_name: "商品视频工作室"
+  short_description: "识别商品功能、研究平台与受众、原创分镜生成视频并剪辑质检"
+  default_prompt: "使用 $product-video-studio 根据我提供的商品资料制作适合目标平台的营销视频，先向我确认客户偏好。"
