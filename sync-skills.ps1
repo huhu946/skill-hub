@@ -19,12 +19,18 @@ function Resolve-ManagedFile([string]$relative) {
 }
 
 try {
-    Write-Host 'Downloading the latest Skill Hub archive...'
+    $revision = $env:SKILL_HUB_REVISION
+    if (-not $revision) {
+        $ref = Invoke-RestMethod -UseBasicParsing -Uri 'https://api.github.com/repos/huhu946/skill-hub/git/ref/heads/main' -UserAgent 'SkillHub' -Headers @{'Cache-Control'='no-cache'}
+        $revision = $ref.object.sha
+    }
+    if ($revision -notmatch '^[0-9a-f]{40}$') { throw 'Invalid GitHub revision.' }
+    Write-Host "Downloading Skill Hub revision $($revision.Substring(0, 7))..."
     $archive = Join-Path $stage 'skills.zip'
-    Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/huhu946/skill-hub/archive/refs/heads/main.zip' -OutFile $archive
+    Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/huhu946/skill-hub/archive/$revision.zip" -OutFile $archive
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::ExtractToDirectory($archive, $stage)
-    $snapshot = Join-Path $stage 'skill-hub-main'
+    $snapshot = Join-Path $stage "skill-hub-$revision"
     if (-not (Test-Path -LiteralPath (Join-Path $snapshot 'install-skills.ps1') -PathType Leaf)) {
         throw 'Downloaded archive does not contain the installer.'
     }
