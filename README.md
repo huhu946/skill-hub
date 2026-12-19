@@ -7,6 +7,7 @@
 | Skill | 用途 |
 |---|---|
 | [product-video-studio](product-video-studio/SKILL.md) | 商品识别、创意分镜、本地图生视频、质检与后期 |
+| [anti-ai-style](anti-ai-style/SKILL.md) | 日常表达、LaTeX 文档、多样化 PPT、简洁代码与自然视频 |
 
 ## Windows 安装
 
