@@ -1,0 +1,12 @@
+{
+  "description": "Synthetic planar intake example, dimensions in mm, not performance data",
+  "frames": 96,
+  "fps": 24,
+  "radius": 0.5,
+  "opening": [20, 12],
+  "height": 5,
+  "max_gap": 2,
+  "attraction": 18000,
+  "lip": [[0,0,0,1],[48,0,40,1],[95,0,80,1]],
+  "particles": [[0,20,0.5],[1,45,0.5],[30,45,0.5]]
+}

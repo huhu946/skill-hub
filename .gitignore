@@ -20,3 +20,5 @@ __pycache__/
 node_modules/
 .ltx/
 /product-video-studio/engine/
+/product-video-studio/.local-notes/
+/product-video-studio/references/308-*.json
