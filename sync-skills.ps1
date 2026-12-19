@@ -21,8 +21,9 @@ function Resolve-ManagedFile([string]$relative) {
 try {
     $revision = $env:SKILL_HUB_REVISION
     if (-not $revision) {
-        $ref = Invoke-RestMethod -UseBasicParsing -Uri ('https://api.github.com/repos/huhu946/skill-hub/git/ref/heads/main?refresh='+[guid]::NewGuid().ToString('N')) -UserAgent 'SkillHub' -Headers @{'Cache-Control'='no-cache'}
-        $revision = $ref.object.sha
+        $ref = Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/huhu946/skill-hub.git/info/refs?service=git-upload-pack' -UserAgent 'SkillHub' -Headers @{'Cache-Control'='no-cache'}
+        $refs = if ($ref.Content -is [byte[]]) { [Text.Encoding]::ASCII.GetString($ref.Content) } else { [string]$ref.Content }
+        $revision = [regex]::Match($refs, '([0-9a-f]{40}) refs/heads/main').Groups[1].Value
     }
     if ($revision -notmatch '^[0-9a-f]{40}$') { throw 'Invalid GitHub revision.' }
     Write-Host "Downloading Skill Hub revision $($revision.Substring(0, 7))..."
