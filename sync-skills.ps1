@@ -22,7 +22,8 @@ try {
     Write-Host 'Downloading the latest Skill Hub archive...'
     $archive = Join-Path $stage 'skills.zip'
     Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/huhu946/skill-hub/archive/refs/heads/main.zip' -OutFile $archive
-    Expand-Archive -LiteralPath $archive -DestinationPath $stage
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [IO.Compression.ZipFile]::ExtractToDirectory($archive, $stage)
     $snapshot = Join-Path $stage 'skill-hub-main'
     if (-not (Test-Path -LiteralPath (Join-Path $snapshot 'install-skills.ps1') -PathType Leaf)) {
         throw 'Downloaded archive does not contain the installer.'
