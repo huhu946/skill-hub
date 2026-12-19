@@ -9,8 +9,19 @@
 | [product-video-studio](product-video-studio/SKILL.md) | 商品识别、创意分镜、本地图生视频、质检与后期 |
 | [anti-ai-style](anti-ai-style/SKILL.md) | 日常表达、LaTeX 文档、多样化 PPT、简洁代码与自然视频 |
 | [pptx](pptx/SKILL.md) | 可编辑 PPT 制作、逐字标题设计、叙事拆解、真实照片背景与全页质检 |
+| [miniprogram-development](miniprogram-development/SKILL.md) | 微信小程序功能开发、云部署、真机验证、发布检查 |
 
-## Windows 安装
+## Windows 一键安装与同步
+
+<a href="install-or-sync.cmd" download="install-or-sync.cmd"><strong>⬇ 下载一键安装 / 同步工具（Windows）</strong></a>
+
+1. 在新电脑安装并登录 Codex，下载上面的工具。
+2. 双击 `install-or-sync.cmd`，等待显示安装成功，然后打开新的 Codex 对话。
+3. 以后再次双击同一个工具，即可从 GitHub 下载最新技能并同步所有更新。
+
+无需 Git 或管理员权限，技能源码保存在 `%LOCALAPPDATA%\SkillHub\source`，通过目录链接接入 Codex。已存在的其他同名技能会保留并提示；本地编辑冲突也会提示，以免覆盖。商品视频等技能所需的 GPU、模型及外部运行环境仍按各技能说明准备。
+
+## 手动安装（开发者）
 
 在已安装 Git 和 Codex 的电脑上，将仓库克隆到任意长期保存的位置。打开 PowerShell，进入仓库根目录，运行：
 
