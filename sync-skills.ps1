@@ -21,7 +21,7 @@ function Resolve-ManagedFile([string]$relative) {
 try {
     $revision = $env:SKILL_HUB_REVISION
     if (-not $revision) {
-        $ref = Invoke-RestMethod -UseBasicParsing -Uri 'https://api.github.com/repos/huhu946/skill-hub/git/ref/heads/main' -UserAgent 'SkillHub' -Headers @{'Cache-Control'='no-cache'}
+        $ref = Invoke-RestMethod -UseBasicParsing -Uri ('https://api.github.com/repos/huhu946/skill-hub/git/ref/heads/main?refresh='+[guid]::NewGuid().ToString('N')) -UserAgent 'SkillHub' -Headers @{'Cache-Control'='no-cache'}
         $revision = $ref.object.sha
     }
     if ($revision -notmatch '^[0-9a-f]{40}$') { throw 'Invalid GitHub revision.' }
