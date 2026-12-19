@@ -37,8 +37,9 @@ try {
 
     $oldFiles = @{}
     if (Test-Path -LiteralPath $manifestPath) {
-        Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json | ForEach-Object {
-            $oldFiles[$_.Path] = $_.Hash
+        $previousManifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+        foreach ($entry in $previousManifest) {
+            $oldFiles[$entry.Path] = $entry.Hash
         }
     }
     $newFiles = @{}
