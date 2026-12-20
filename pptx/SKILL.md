@@ -6,9 +6,22 @@ license: Complete terms in LICENSE.txt
 
 # PPTX creation, editing, and analysis
 
-## Personal design preferences
+## Personal presentation production workflow (read first)
 
-For creating, redesigning or polishing Chinese or other-language presentations, read [personal design rules](references/personal-design.md) before composing slides. For high-stakes visual work (competitions, defenses, pitches, brand decks), follow its design-first workflow: compare actual source visuals, explore distinct cover concepts, render representative pages, then author the full deck. Use theme-specific visual language, optical per-character title design, intentional photography, evidence-led copy and natural speaker notes, with content-driven variations in composition. Reject generic repeated templates through the visual acceptance gate, compare before and after, revise weak pages and re-render the final file. Follow the user's actual prescribed template and output. For local installation and renderer selection, see [installation](references/install.md).
+For any slide creation, redesign or visual polish, read [personal-design.md](references/personal-design.md) and [the executable visual workflow](references/visual-production-workflow.md) before writing slides or selecting templates. These apply to all client-facing and quality-oriented work, including small commercial showcase decks, marketplace examples, coursework, defenses, proposals and templates. If the user specifies a fixed design, preserve it and apply the compatible portions of this workflow.
+
+The user's visual requests from the prior accepted 18-slide real-photo revision are part of the normal workflow:
+
+1. **Content first.** Identify the audience, decision, competitive narrative, evidence and per-slide message. Decide whether the deck needs a table of contents, chapter transitions, thanks, page numbering and speaker notes. Preserve already approved copy and source facts on visual revisions.
+2. **Actual photographs and optical title design.** For visual showcase, competition, reporting and other suitable real-scene themes, obtain relevant actual photographs before designing. Use a sharp subject and a softly blurred/tinted reading region with direction determined by each image and slide. Use individually positioned, sized, coloured, and intentionally layered Chinese display glyphs for display titles. A whole text box in one uniform font, an abstract circle, or a plain rectangular placeholder cannot meet the photographic or title requirement.
+3. **Design prototypes before bulk production.** For quality-sensitive work, make at least two distinct visual directions for the cover and render the selected cover plus representative data, evidence/photo and chapter pages. Assess actual visual quality. If a prototype is weak, fix the design before generating the rest.
+4. **Every page matters.** Design a separate information hierarchy and composition per page. Remove excessive empty areas by enlarging relevant evidence, organizing information and using meaningful photos. Avoid repetitive grids, default cards, decorative horizontal lines, waves, slashes, empty blocks and identical left-text/right-photo arrangements. Use a clear restrained colour system with contrast.
+5. **Visual acceptance is required.** Render the complete deck in a working presentation renderer, inspect every actual page, assess the gallery as a sequence, and compare against the source or an appropriate strong reference. Repair poor typography, crop, focus, legibility, blank space and repeated compositions, then rerender. Successful file/structure checks alone are insufficient.
+
+For client-facing examples, an automatic anonymous layout rebuild is research material only. Use the [local-library study](references/library-derived-design.md) when appropriate; source photographs and personal information must stay private without authorization. Source relevant licensed actual photographs and distinguish illustrative imagery/data from genuine client work. Use the helper scripts in [visual-production-workflow.md](references/visual-production-workflow.md) for title and scene techniques without original personal content.
+
+For installation and renderer setup, consult [installation](references/install.md). Follow the current user's instructions and chosen format.
+
 
 A `.pptx` is a ZIP archive of XML files. Choose your approach by task:
 
