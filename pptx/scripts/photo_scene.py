@@ -64,4 +64,3 @@ def main():
     if a.width<=0 or a.height<=0 or a.blur<0: p.error("invalid dimensions or blur")
     make_scene(a)
 if __name__=="__main__": main()
-

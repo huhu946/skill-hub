@@ -248,4 +248,3 @@ def main():
     (out/'模板索引.json').write_text(json.dumps(inventory,ensure_ascii=False,indent=2),encoding='utf-8')
     print('TOTAL',len(inventory),sum(x['pages'] for x in inventory))
 if __name__=='__main__':main()
-

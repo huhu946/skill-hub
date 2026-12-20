@@ -31,4 +31,3 @@ function addGlyphTitle(slide, glyphs, defaults = {}) {
   }
 }
 module.exports = { addGlyphTitle };
-
