@@ -11,6 +11,10 @@
 | [pptx](pptx/SKILL.md) | 可编辑 PPT、逐字标题构图、真实照片局部虚化、逐页叙事与实际视觉验收 |
 | [miniprogram-development](miniprogram-development/SKILL.md) | 微信小程序功能开发、云部署、真机验证、发布检查 |
 | [xianyu-shop-operator](xianyu-shop-operator/SKILL.md) | 闲鱼数字服务调研、上架、引流、订单履约与微信后台测试 |
+| [ecommerce-ad-growth](ecommerce-ad-growth/SKILL.md) | 电商投流、单位经济、ROAS 回本线及预算复盘 |
+| [social-media-operator](social-media-operator/SKILL.md) | 四平台原创账号调研、定位、排期、运营复盘 |
+| [vlog-video-studio](vlog-video-studio/SKILL.md) | 生活 Vlog 实拍、调色、数字角色和多平台剪辑 |
+| [wechat-miniprogram-release](wechat-miniprogram-release/SKILL.md) | 微信小程序原生功能迭代、云开发与发布验收 |
 
 ## Windows 一键安装与同步
 
