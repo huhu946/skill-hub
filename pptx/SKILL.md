@@ -10,7 +10,7 @@ license: Complete terms in LICENSE.txt
 
 For any slide creation, redesign or visual polish, read [personal-design.md](references/personal-design.md) and [the executable visual workflow](references/visual-production-workflow.md) before writing slides or selecting templates. These apply to all client-facing and quality-oriented work, including small commercial showcase decks, marketplace examples, coursework, defenses, proposals and templates. If the user specifies a fixed design, preserve it and apply the compatible portions of this workflow.
 
-The user's visual requests from the prior accepted 18-slide real-photo revision are part of the normal workflow:
+**Default to open editorial composition.** Establish a shared baseline grid, a clear first read and intentional negative space. Avoid stacked or repeated cards, side accents, rounded containers, floating shadows, decorative gradients, glow, glass effects, pills and ornamental icon rows. Keep photographic masks only where they improve legibility. Follow an explicitly prescribed template when applicable.
 
 1. **Content first.** Identify the audience, decision, competitive narrative, evidence and per-slide message. Decide whether the deck needs a table of contents, chapter transitions, thanks, page numbering and speaker notes. Preserve already approved copy and source facts on visual revisions.
 2. **Actual photographs and optical title design.** For visual showcase, competition, reporting and other suitable real-scene themes, obtain relevant actual photographs before designing. Use a sharp subject and a softly blurred/tinted reading region with direction determined by each image and slide. Use individually positioned, sized, coloured, and intentionally layered Chinese display glyphs for display titles. A whole text box in one uniform font, an abstract circle, or a plain rectangular placeholder cannot meet the photographic or title requirement.
@@ -80,7 +80,7 @@ A deck built on a theme, layouts, placeholders and sections can be restyled in o
 3. **Sections:** `pres.addSection({ title })` just before that section's first slide, then `sectionTitle` on every `addSlide`. A slide without one — or, when sections are all declared up front, a table's auto-paged continuation slides — lands in a stray "Default-N" section.
 4. **One layout per slide frame** (`defineSlideMaster()`): title, section divider, title only, chart + commentary, table; dark and light variants if the design alternates. Text regions are named placeholders carrying position, size, weight and `color` — chart, image and table placeholders need a `color` too, or prompt text and arrays of runs come out hard-coded `000000`. Footer text, logo and `slideNumber` go on the layout, never on a slide.
 5. **Fill by name:** `addSlide({ masterName, sectionTitle })`, then `addText("…", { placeholder: "title" })` with no position, size or color — the placeholder's own options win, and anything it doesn't set (italic, `align`, `fontFace`) still applies; style one run with `[{ text, options }]`. A misspelt `placeholder` or `masterName` fails silently (a stray text box at 0,0; the blank layout). Only `title`, `body` and `chart` placeholders fill by name alone: `addImage({ placeholder })` takes the placeholder's x and y but not its size (a 1" × 1" picture) — pass `w`/`h` too. `addTable({ placeholder })` takes its x and y only — always pass `w`; when it auto-pages it ignores the placeholder and runs off the slide, so also pass `x`, `y` and `autoPageSlideStartY` (same as `y`, or continuation pages are laid out from the top margin), give the layout a `margin` whose bottom clears the footer, and fill the continuation slides' titles through `slide.newAutoPagedSlides`.
-6. **A layout is the frame, not the "layout" Design Ideas means.** Cards, icons, stat callouts and images are still composed slide by slide on top of it, in scheme colors, each with an `objectName` — every Design Idea applies, and most content slides sit on the title-only layout.
+6. **A layout is the frame, not the "layout" Design Ideas means.** Headlines, evidence, charts and photographs are still composed slide by slide on top of it, in scheme colors, each with an `objectName` — every Design Idea applies, and most content slides sit on the title-only layout.
 7. **Write, then apply the theme:** `await pres.writeFile({ fileName: "deck.pptx" })`, then `await applyTheme("deck.pptx", THEME)`. pptxgenjs cannot write theme colors: until this runs, scheme colors resolve to Office's stock palette. It throws, changing nothing, on a scheme color in a hex-only option — fix what it names and rebuild.
 
 ## Editing existing decks and templates
@@ -126,10 +126,7 @@ When filling in a template:
 
 ### Before Starting
 
-- **Pick a bold, content-informed color palette**: The palette should feel designed for THIS topic. If swapping your colors into a completely different presentation would still "work," you haven't made specific enough choices.
-- **Dominance over equality**: One color should dominate (60-70% visual weight), with 1-2 supporting tones and one sharp accent. Never give all colors equal weight.
-- **Dark/light contrast**: Dark backgrounds for title + conclusion slides, light for content ("sandwich" structure). Or commit to dark throughout for a premium feel.
-- **Commit to a visual motif**: Pick ONE distinctive element and repeat it — rounded image frames, icons in colored circles. Carry it across every slide. **Do not use a color bar or accent stripe as your motif** (see Avoid list).
+Choose the type scale, alignment axes, spacing rhythm and palette from the material. Use the same photographic treatment or typographic relationships to connect pages. Let evidence and contrast determine light and dark areas. The palettes below are optional examples.
 
 ### Color Palettes
 
@@ -150,22 +147,9 @@ Choose colors that match your topic — don't default to generic blue. Use these
 
 ### For Each Slide
 
-**Every slide needs a visual element** — image, chart, icon, or shape. Text-only slides are forgettable.
-
-**Layout options:**
-- Two-column (text left, illustration on right)
-- Icon + text rows (icon in colored circle, bold header, description below)
-- 2x2 or 2x3 grid (image on one side, grid of content blocks on other)
-- Half-bleed image (full left or right side) with content overlay
-
-**Data display:**
-- Large stat callouts (big numbers 60-72pt with small labels below)
-- Comparison columns (before/after, pros/cons, side-by-side options)
-- Timeline or process flow (numbered steps, arrows)
-
-**Visual polish:**
-- Icons in small colored circles next to section headers
-- Italic accent text for key stats or taglines
+- Decide what readers see first, what proves it and which elements belong together. Place related text on shared axes, with a smaller gap within groups than between groups.
+- Use asymmetry for unequal evidence. Use aligned columns for genuinely comparable values. A strong statement can stand alone.
+- Remove any element whose absence leaves meaning, navigation and readability intact. Keep necessary scales, labels and data marks.
 
 ### Typography
 
@@ -192,20 +176,19 @@ Choose colors that match your topic — don't default to generic blue. Use these
 
 ### Avoid (Common Mistakes)
 
-- **Don't repeat the same layout** — vary columns, cards, and callouts across slides
+- **Don't repeat the same layout** — vary composition according to the evidence
 - **Don't end a slide title with a period**
 - **Don't let titles drift between slides of the same type** — content slides with the title at the top put it at the same position, font, size, and alignment on every slide; a different slide type (a section divider with the title mid-slide) can place it differently
 - **Don't change how chart labels look from chart to chart** — axis and data labels use the same color, font, and size on every chart in the deck; vary one only where a chart needs it (a second axis, a highlighted series, a label sitting on a dark bar)
-- **Don't center body text** — left-align paragraphs and lists; center only titles
+- **Don't center body text** — left-align paragraphs and lists; center a title only when the composition warrants it
 - **Don't skimp on size contrast** — titles need 36pt+ to stand out from 14-16pt body
 - **Don't default to blue** — pick colors that reflect the specific topic
-- **Don't mix spacing randomly** — choose 0.3" or 0.5" gaps and use consistently
+- **Don't mix spacing randomly** — use a consistent spacing scale for related and unrelated material
 - **Don't style one slide and leave the rest plain** — commit fully or keep it simple throughout
-- **Don't create text-only slides** — add images, icons, charts, or visual elements; avoid plain title + bullets
 - **Don't forget text box padding** — when aligning lines or shapes with text edges, set `margin: 0` on the text box or offset the shape to account for padding
 - **Don't use low-contrast elements** — icons AND text need strong contrast against the background; avoid light text on light backgrounds or dark text on dark backgrounds
 - **NEVER use accent lines under titles** — these are a hallmark of AI-generated slides; use whitespace or background color instead
-- **NEVER add decorative color bars or accent stripes** — this includes: header/footer bars spanning the slide width, vertical sidebar stripes down one edge of the slide, thin accent stripes along one edge of a card or content block, and "single-side borders" on rectangles. These read as AI-generated filler. If you want to set a card apart, use a subtle background tint, a drop shadow, or an icon — not an edge stripe.
+- **NEVER add decorative color bars or accent stripes** — this includes: header/footer bars spanning the slide width, vertical sidebar stripes down one edge of the slide, thin accent stripes along one edge of a card or content block, and "single-side borders" on rectangles. These read as AI-generated filler.
 - **Don't default to cream/beige backgrounds** — when no background is specified, use white (`FFFFFF`) or the user's brand palette; avoid warm-neutral defaults like `F5F5DC`, `FAF0E6`, `FAEBD7`, `FFF8E1`
 - **Don't ship text that overflows its shape** — if text doesn't fit, reduce font size, split across slides, or enlarge the container; never leave content cut off or spilling past bounds. **Don't shrink below the sizes in the Typography table** (body text 14pt, captions 10pt) in a deck you create — once you reach that floor, cut words, enlarge the container, or split the slide instead; when editing an existing deck or template, match its sizes
 
