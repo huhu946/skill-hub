@@ -10,7 +10,7 @@ license: Complete terms in LICENSE.txt
 
 For any slide creation, redesign or visual polish, read [personal-design.md](references/personal-design.md) and [the executable visual workflow](references/visual-production-workflow.md) before writing slides or selecting templates. These apply to all client-facing and quality-oriented work, including small commercial showcase decks, marketplace examples, coursework, defenses, proposals and templates. If the user specifies a fixed design, preserve it and apply the compatible portions of this workflow.
 
-**Default to open editorial composition.** Establish a shared baseline grid, a clear first read and intentional negative space. Avoid stacked or repeated cards, side accents, rounded containers, floating shadows, decorative gradients, glow, glass effects, pills and ornamental icon rows. Keep photographic masks only where they improve legibility. Follow an explicitly prescribed template when applicable.
+**Default to open editorial composition.** Establish a shared baseline grid, a clear first read and intentional negative space. Do not add stacked or repeated cards, side accents, rounded containers, floating shadows, decorative gradients, glow, glass effects, pills and ornamental icon rows. Keep photographic masks only where they improve legibility. Follow an explicitly prescribed template when applicable.
 
 1. **Content first.** Identify the audience, decision, competitive narrative, evidence and per-slide message. Decide whether the deck needs a table of contents, chapter transitions, thanks, page numbering and speaker notes. Preserve already approved copy and source facts on visual revisions.
 2. **Actual photographs and optical title design.** For visual showcase, competition, reporting and other suitable real-scene themes, obtain relevant actual photographs before designing. Use a sharp subject and a softly blurred/tinted reading region with direction determined by each image and slide. Use individually positioned, sized, coloured, and intentionally layered Chinese display glyphs for display titles. A whole text box in one uniform font, an abstract circle, or a plain rectangular placeholder cannot meet the photographic or title requirement.
@@ -32,6 +32,8 @@ A `.pptx` is a ZIP archive of XML files. Choose your approach by task:
 | **Read** content | `python scripts/slide_text.py deck.pptx` (one block per slide under `<!-- Slide number: N -->` markers); visual grid: `python scripts/thumbnail.py deck.pptx` |
 
 ## Scripts
+
+For newly authored or redesigned decks, run `python scripts/editorial_review.py deck.pptx` before visual QA. Review flagged objects against the rendered slide using the [editorial review procedure](references/visual-production-workflow.md#编辑式排版复核). A clean scan cannot establish design quality.
 
 Paths are relative to this skill's directory. Everything else is plain Python, `node`, or shell.
 
